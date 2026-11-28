@@ -6,7 +6,7 @@ This is a frozen snapshot taken on 2026-11-22, from GCAT data updated on 19 Nove
 
 ## What stands out
 
-More than half of all the satellites and spacecraft ever put into orbit went up in 2021–2025. Of the 27,376 payloads that reached orbit from 1957 to the end of 2025, 14,722 (53.8%) were launched in 2021 to 2025. 2025 alone put 4,572 payloads into orbit, more than in the first 28 years of the space age combined (4,493 from 1957 to 1984).
+More than half of all the satellites and spacecraft put into orbit through the end of 2025 went up in 2021–2025. Of the 27,376 payloads that reached orbit from 1957 to the end of 2025, 14,722 (53.8%) were launched in 2021 to 2025. 2025 alone put 4,572 payloads into orbit, more than in the first 28 years of the space age combined (4,493 from 1957 to 1984).
 
 ## Data
 
