@@ -1,7 +1,7 @@
 {
   "name": "orbital-launches",
   "title": "Orbital Launches and Payloads per Year, 1957 to 2026",
-  "description": "Orbital launch attempts per year since Sputnik in 1957, with successes and failures, by launching state, plus the number of payloads (satellites and spacecraft) that reached orbit each year. Aggregated from Jonathan McDowell's General Catalog of Artificial Space Objects (GCAT). 2026 is partial: data as of GCAT's 19 November 2026 update (latest launch listed: 15 November 2026).",
+  "description": "Orbital launch attempts each year since Sputnik in 1957, with successes, failures, launching state and payloads reaching orbit, from Jonathan McDowell's GCAT. Launches hit a record 329 in 2025, more than double the Cold War peak.",
   "status": "structured",
   "version": "1.0.0",
   "upkeep": {
@@ -124,19 +124,67 @@
   "views": [
     {
       "name": "launches-per-year",
-      "title": "Orbital launch attempts per year, 1957 to 2026 (2026 partial)",
+      "title": "Orbital launches a year: a record 329 in 2025",
       "resources": [
         "orbital-launches-by-year"
       ],
-      "specType": "simple",
+      "specType": "vega-lite",
       "spec": {
-        "type": "line",
-        "group": "year",
-        "series": [
-          "attempts",
-          "successes",
-          "failures"
-        ]
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.year)",
+            "as": "y"
+          },
+          {
+            "calculate": "toNumber(datum.attempts)",
+            "as": "n"
+          },
+          {
+            "filter": "datum.y <= 2025"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "color": "#1d4ed8",
+          "strokeWidth": 2.5
+        },
+        "encoding": {
+          "x": {
+            "field": "y",
+            "type": "quantitative",
+            "scale": {
+              "zero": false
+            },
+            "axis": {
+              "title": null,
+              "format": "d",
+              "tickCount": 8
+            }
+          },
+          "y": {
+            "field": "n",
+            "type": "quantitative",
+            "axis": {
+              "title": "Launch attempts a year (complete years; 2026 is in the data but partial)"
+            }
+          }
+        },
+        "config": {
+          "view": {
+            "stroke": null
+          },
+          "axis": {
+            "labelFontSize": 12,
+            "titleFontSize": 12,
+            "labelColor": "#555555",
+            "titleColor": "#555555",
+            "gridColor": "#e5e5e5",
+            "domainColor": "#999999"
+          }
+        }
       }
     }
   ]
