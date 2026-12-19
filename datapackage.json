@@ -1,7 +1,7 @@
 {
   "name": "orbital-launches",
   "title": "Orbital Launches and Payloads per Year, 1957 to 2026",
-  "description": "Orbital launch attempts each year since Sputnik in 1957, with successes, failures, launching state and payloads reaching orbit, from Jonathan McDowell's GCAT. Launches hit a record 329 in 2025, more than double the Cold War peak.",
+  "description": "Orbital launches hit a record 329 in 2025, more than double the Cold War peak of 139 in 1967. Launch attempts each year since Sputnik in 1957, with successes, failures, launching state and payloads reaching orbit, from Jonathan McDowell's GCAT.",
   "status": "structured",
   "version": "1.0.0",
   "upkeep": {
@@ -124,7 +124,7 @@
   "views": [
     {
       "name": "launches-per-year",
-      "title": "Orbital launches a year: a record 329 in 2025",
+      "title": "Orbital launches hit a record 329 in 2025, more than double the Cold War peak of 139 in 1967",
       "resources": [
         "orbital-launches-by-year"
       ],
@@ -148,7 +148,7 @@
         ],
         "mark": {
           "type": "line",
-          "color": "#1d4ed8",
+          "color": "#111827",
           "strokeWidth": 2.5
         },
         "encoding": {
