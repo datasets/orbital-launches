@@ -130,12 +130,29 @@
       ],
       "specType": "vega-lite",
       "spec": {
-        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
         "width": "container",
-        "height": 320,
+        "height": 340,
+        "config": {
+          "view": {
+            "stroke": null
+          },
+          "axis": {
+            "labelFontSize": 12,
+            "titleFontSize": 12,
+            "labelColor": "#4b5563",
+            "titleColor": "#4b5563",
+            "titleFontWeight": "normal",
+            "gridColor": "#e5e7eb",
+            "domainColor": "#9ca3af",
+            "tickColor": "#9ca3af"
+          },
+          "text": {
+            "fontSize": 12
+          }
+        },
         "transform": [
           {
-            "calculate": "toNumber(datum.year)",
+            "calculate": "isDate(datum['year']) ? utcyear(+datum['year'] + 50000000) : toNumber(datum['year'])",
             "as": "y"
           },
           {
@@ -146,32 +163,139 @@
             "filter": "datum.y <= 2025"
           }
         ],
-        "mark": {
-          "type": "line",
-          "color": "#111827",
-          "strokeWidth": 2.5
-        },
-        "encoding": {
-          "x": {
-            "field": "y",
-            "type": "quantitative",
-            "scale": {
-              "zero": false
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "color": "#111827",
+              "strokeWidth": 2.5
             },
-            "axis": {
-              "title": null,
-              "format": "d",
-              "tickCount": 8
+            "encoding": {
+              "x": {
+                "field": "y",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    1957,
+                    2027
+                  ],
+                  "nice": false
+                },
+                "axis": {
+                  "title": null,
+                  "format": "d",
+                  "values": [
+                    1960,
+                    1980,
+                    2000,
+                    2020
+                  ],
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "n",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    0,
+                    350
+                  ]
+                },
+                "axis": {
+                  "title": "Launch attempts a year",
+                  "tickCount": 5
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "y",
+                  "type": "quantitative",
+                  "format": "d",
+                  "title": "Year"
+                },
+                {
+                  "field": "n",
+                  "type": "quantitative",
+                  "title": "Launch attempts"
+                }
+              ]
             }
           },
-          "y": {
-            "field": "n",
-            "type": "quantitative",
-            "axis": {
-              "title": "Launch attempts a year"
+          {
+            "data": {
+              "values": [
+                {
+                  "x": 1967,
+                  "y": 139
+                }
+              ]
+            },
+            "mark": {
+              "type": "text",
+              "text": "1967: 139",
+              "align": "center",
+              "dx": 0,
+              "dy": -10,
+              "fontSize": 12,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "x",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "y",
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "x": 2025,
+                  "y": 329
+                }
+              ]
+            },
+            "mark": {
+              "type": "text",
+              "text": "2025: 329",
+              "align": "right",
+              "dx": -8,
+              "dy": 0,
+              "fontSize": 12,
+              "color": "#c2410c",
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "x": {
+                "field": "x",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "y",
+                "type": "quantitative"
+              }
             }
           }
-        },
+        ]
+      },
+      "description": "Complete years only; 2026 is in the data but partial."
+    },
+    {
+      "name": "launches-by-state",
+      "title": "The Soviet Union once launched 100 rockets a year; Russia managed 17 in 2025",
+      "description": "Orbital launch attempts each year to 2025. The United States made 181 in 2025 and China 92.",
+      "resources": [
+        "orbital-launches-by-state"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
         "config": {
           "view": {
             "stroke": null
@@ -179,14 +303,210 @@
           "axis": {
             "labelFontSize": 12,
             "titleFontSize": 12,
-            "labelColor": "#555555",
-            "titleColor": "#555555",
-            "gridColor": "#e5e5e5",
-            "domainColor": "#999999"
+            "labelColor": "#4b5563",
+            "titleColor": "#4b5563",
+            "titleFontWeight": "normal",
+            "gridColor": "#e5e7eb",
+            "domainColor": "#9ca3af",
+            "tickColor": "#9ca3af"
+          },
+          "text": {
+            "fontSize": 12
           }
-        }
-      },
-      "description": "Complete years only; 2026 is in the data but partial."
+        },
+        "transform": [
+          {
+            "calculate": "isDate(datum['year']) ? utcyear(+datum['year'] + 50000000) : toNumber(datum['year'])",
+            "as": "y"
+          },
+          {
+            "calculate": "datum.state_name == 'Soviet Union' || datum.state_name == 'Russia' ? 'Russia' : datum.state_name",
+            "as": "who"
+          },
+          {
+            "filter": "datum.y <= 2025 && indexof(['Russia','United States','China'], datum.who) >= 0"
+          },
+          {
+            "calculate": "toNumber(datum.attempts)",
+            "as": "a"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "sum",
+                "field": "a",
+                "as": "n"
+              }
+            ],
+            "groupby": [
+              "y",
+              "who"
+            ]
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.2
+            },
+            "encoding": {
+              "x": {
+                "field": "y",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    1957,
+                    2027
+                  ],
+                  "nice": false
+                },
+                "axis": {
+                  "title": null,
+                  "format": "d",
+                  "values": [
+                    1960,
+                    1980,
+                    2000,
+                    2020
+                  ],
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "n",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Launch attempts a year",
+                  "tickCount": 5
+                }
+              },
+              "color": {
+                "field": "who",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Russia",
+                    "United States",
+                    "China"
+                  ],
+                  "range": [
+                    "#f97316",
+                    "#111827",
+                    "#9ca3af"
+                  ]
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "who",
+                  "title": "State"
+                },
+                {
+                  "field": "y",
+                  "type": "quantitative",
+                  "format": "d",
+                  "title": "Year"
+                },
+                {
+                  "field": "n",
+                  "type": "quantitative",
+                  "title": "Launch attempts"
+                }
+              ]
+            }
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "x": 1968,
+                  "y": 122
+                }
+              ]
+            },
+            "mark": {
+              "type": "text",
+              "text": "Soviet Union, then Russia",
+              "align": "left",
+              "dx": 0,
+              "dy": 0,
+              "fontSize": 12,
+              "color": "#c2410c",
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "x": {
+                "field": "x",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "y",
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "x": 2020,
+                  "y": 150
+                }
+              ]
+            },
+            "mark": {
+              "type": "text",
+              "text": "United States",
+              "align": "right",
+              "dx": 0,
+              "dy": 0,
+              "fontSize": 12,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "x",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "y",
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "x": 2015,
+                  "y": 48
+                }
+              ]
+            },
+            "mark": {
+              "type": "text",
+              "text": "China",
+              "align": "right",
+              "dx": 0,
+              "dy": 0,
+              "fontSize": 12,
+              "color": "#6b7280"
+            },
+            "encoding": {
+              "x": {
+                "field": "x",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "y",
+                "type": "quantitative"
+              }
+            }
+          }
+        ]
+      }
     }
   ]
 }
