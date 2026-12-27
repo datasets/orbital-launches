@@ -10,6 +10,7 @@ More than half of all the satellites and spacecraft put into orbit through the e
 
 ## Stories from this data
 
+- [Who launches more rockets, Russia or New Zealand?](https://datahub.io/blog/russia-new-zealand-rockets): The Soviet Union once sent up two rockets a week. New Zealand had never launched one before 2017.
 - [SpaceX out-launched the rest of the world, and most of its rockets carried Starlink](https://datahub.io/blog/spacex-launches): In 2025 SpaceX launched 170 rockets toward orbit, more than the rest of the world combined.
 
 ## Data
